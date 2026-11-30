@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Экономика Valorant</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8ECEF; --surface:#F7F9FA; --ink:#101820; --muted:#55616B; --line:#B9C3CA;
+  --vbg:#3A4650; --von:#fff;
+  --full-bg:#0B7A63; --full-on:#fff;
+  --force-bg:#9A5B00; --force-on:#fff;
+  --eco-bg:#B5202F; --eco-on:#fff;
+  --pistol-bg:#3B4B8C; --pistol-on:#fff;
+  --all-bg:#6A3FA0; --all-on:#fff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E141B; --surface:#17202A; --ink:#E6EBEE; --muted:#8E9AA5; --line:#2B3743;
+    --full-bg:#2FD1AB; --full-on:#04201A;
+    --force-bg:#F0B23A; --force-on:#2A1B00;
+    --eco-bg:#FF6B79; --eco-on:#33060C;
+    --pistol-bg:#8FA2F0; --pistol-on:#0E1738;
+    --all-bg:#C39BF2; --all-on:#220B3F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E141B; --surface:#17202A; --ink:#E6EBEE; --muted:#8E9AA5; --line:#2B3743;
+  --full-bg:#2FD1AB; --full-on:#04201A;
+  --force-bg:#F0B23A; --force-on:#2A1B00;
+  --eco-bg:#FF6B79; --eco-on:#33060C;
+  --pistol-bg:#8FA2F0; --pistol-on:#0E1738;
+  --all-bg:#C39BF2; --all-on:#220B3F;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Exo 2",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:520px;margin:0 auto;padding:22px 16px 40px}
+h1{font-size:1.9rem;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.cut{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.panel{background:var(--surface);border:1px solid var(--line);padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field.wide{grid-column:1 / -1}
+label,.lbl{font-size:.88rem;color:var(--muted);font-weight:600}
+input[type=number]{width:100%;font:inherit;font-size:1.25rem;font-weight:600;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}
+input:focus-visible,.seg input:focus-visible+span{outline:3px solid var(--vbg);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg label{position:relative;cursor:pointer;color:var(--ink)}
+.seg input{position:absolute;opacity:0;inset:0;margin:0}
+.seg span{display:block;text-align:center;padding:10px 0;border:1px solid var(--line);background:var(--bg);font-weight:600}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hint{font-size:.8rem;color:var(--muted);margin:0}
+.verdict{background:var(--vbg);color:var(--von);padding:20px 20px 22px;margin-bottom:14px}
+.verdict[data-kind=full]{--vbg:var(--full-bg);--von:var(--full-on)}
+.verdict[data-kind=force]{--vbg:var(--force-bg);--von:var(--force-on)}
+.verdict[data-kind=eco]{--vbg:var(--eco-bg);--von:var(--eco-on)}
+.verdict[data-kind=pistol]{--vbg:var(--pistol-bg);--von:var(--pistol-on)}
+.verdict[data-kind=all]{--vbg:var(--all-bg);--von:var(--all-on)}
+.verdict .k{font-size:.85rem;font-weight:600;opacity:.85;margin:0 0 4px}
+.verdict .t{font-size:2.2rem;font-weight:800;line-height:1.05;margin:0 0 10px;letter-spacing:-.01em}
+.verdict .w{margin:0;font-size:1rem}
+.next{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.next div{border-left:4px solid var(--line);padding-left:10px}
+.next .n{font-size:1.5rem;font-weight:800;margin:0}
+.next .d{font-size:.82rem;color:var(--muted);margin:0}
+.foot{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:.9rem}
+.tbl{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{padding:6px 10px 6px 0;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>Экономика раунда</h1>
+  <p class="sub">Введи кредиты и узнай: фулл-бай, форс или сейв.</p>
+
+  <section class="panel cut" aria-label="Данные раунда">
+    <div class="grid">
+      <div class="field"><label for="round">Номер раунда</label><input id="round" type="number" inputmode="numeric" min="1" max="60" value="2"></div>
+      <div class="field"><label for="mine">Мои кредиты</label><input id="mine" type="number" inputmode="numeric" min="0" max="9000" step="50" placeholder="например 3200"></div>
+      <div class="field wide"><label for="team">Средние кредиты команды</label><input id="team" type="number" inputmode="numeric" min="0" max="9000" step="50" placeholder="если не знаешь, оставь пустым"></div>
+      <div class="field wide">
+        <span class="lbl" id="sl">Сколько раундов подряд проиграли до этого</span>
+        <div class="seg" role="radiogroup" aria-labelledby="sl">
+          <label><input type="radio" name="s" value="0" checked><span>0</span></label>
+          <label><input type="radio" name="s" value="1"><span>1</span></label>
+          <label><input type="radio" name="s" value="2"><span>2</span></label>
+          <label><input type="radio" name="s" value="3"><span>3+</span></label>
+        </div>
+        <p class="hint">0 — если прошлый раунд выиграли.</p>
+      </div>
+    </div>
+    <details>
+      <summary>Настроить порог фулл-бая</summary>
+      <div class="field" style="margin-top:8px">
+        <label for="thr">Сколько нужно на полный закуп</label>
+        <input id="thr" type="number" inputmode="numeric" min="1000" max="9000" step="100" value="3900">
+        <p class="hint">3900 — винтовка за 2900 и тяжёлый щит за 1000. Добавь немного на способности, если хочешь.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="v" class="verdict cut" data-kind="idle" aria-live="polite">
+    <p class="k">Решение</p>
+    <p class="t" id="vt">Введи кредиты</p>
+    <p class="w" id="vw">Напиши, сколько у тебя денег, и здесь появится подсказка.</p>
+  </section>
+
+  <section id="nx" class="panel cut" hidden>
+    <div class="next">
+      <div><p class="n" id="win">—</p><p class="d">если выиграете раунд</p></div>
+      <div><p class="n" id="lose">—</p><p class="d">если проиграете раунд</p></div>
+    </div>
+    <p class="foot">Без учёта убийств (+200 за каждое) и установки спайка (+300 команде атаки). Кредиты не больше 9000.</p>
+  </section>
+
+  <details class="panel cut">
+    <summary>Цены для справки</summary>
+    <div class="tbl"><table>
+      <tr><th>Оружие</th><th>Цена</th><th>Броня</th><th>Цена</th></tr>
+      <tr><td>Классик</td><td>0</td><td>Лёгкий щит</td><td>400</td></tr>
+      <tr><td>Призрак</td><td>500</td><td>Тяжёлый щит</td><td>1000</td></tr>
+      <tr><td>Шериф</td><td>800</td><td></td><td></td></tr>
+      <tr><td>Спектр</td><td>1600</td><td></td><td></td></tr>
+      <tr><td>Бульдог</td><td>2050</td><td></td><td></td></tr>
+      <tr><td>Фантом, Вандал</td><td>2900</td><td></td><td></td></tr>
+      <tr><td>Оператор</td><td>4700</td><td></td><td></td></tr>
+    </table></div>
+    <p class="foot">Цены могут меняться с патчами, сверяйся с магазином в игре.</p>
+  </details>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var nf = new Intl.NumberFormat('ru-RU');
+  function bonus(n){ return n <= 1 ? 1900 : (n === 2 ? 2400 : 2900); }
+  function show(kind, title, why, next){
+    $('v').dataset.kind = kind;
+    $('vt').textContent = title;
+    $('vw').textContent = why;
+    var nx = $('nx');
+    if (next){
+      $('win').textContent = nf.format(Math.min(9000, next.win));
+      $('lose').textContent = nf.format(Math.min(9000, next.lose));
+      nx.hidden = false;
+    } else { nx.hidden = true; }
+  }
+  function calc(){
+    var r = parseInt($('round').value, 10);
+    var mineRaw = $('mine').value, teamRaw = $('team').value;
+    var me = parseFloat(mineRaw);
+    var team = teamRaw === '' ? me : parseFloat(teamRaw);
+    var FULL = parseFloat($('thr').value) || 3900;
+    var s = parseInt(document.querySelector('input[name=s]:checked').value, 10);
+
+    if (r === 1 || r === 13){
+      show('pistol', 'Пистолетный раунд',
+        'У всех по 800. Бери лёгкий щит за 400 и способности, либо Призрака за 500 с остатком на способности. Закупайтесь одинаково, чтобы команда не растянулась по деньгам.', null);
+      return;
+    }
+    if (r >= 25){
+      show('all', 'Овертайм',
+        'В овертайме каждому выдают по 5000 кредитов. Бери винтовку, тяжёлый щит и способности.', null);
+      return;
+    }
+    if (isNaN(me)){
+      show('idle', 'Введи кредиты', 'Напиши, сколько у тебя денег, и здесь появится подсказка.', null);
+      return;
+    }
+    if (r === 12){
+      show('all', 'Трать всё',
+        'После этого раунда стороны меняются, и у всех снова будет по 800. Копить нет смысла: бери всё, что можешь, и дропни оружие тем, кому не хватает.', null);
+      return;
+    }
+    if (r === 24){
+      show('all', 'Трать всё',
+        'Если счёт ничейный, дальше овертайм, там всем дадут по 5000. Копить нет смысла: покупай по максимуму и помоги команде дропом.', null);
+      return;
+    }
+
+    var lossIncome = bonus(s + 1);
+    var next = { win: me + 3000, lose: me + lossIncome };
+    var teamFull = team >= FULL - 400;
+    var nextFull = (me + lossIncome >= FULL) && (team + lossIncome >= FULL - 400);
+
+    if (me >= FULL){
+      if (teamFull){
+        var extra = me - FULL;
+        var why = 'Хватает на винтовку и тяжёлый щит, у команды тоже. Закупайтесь вместе.';
+        if (extra >= 900) why += ' Лишние ' + nf.format(extra) + ' можно потратить на способности или дропнуть оружие тому, кому не хватает.';
+        show('full', 'Фулл-бай', why, next);
+      } else {
+        show('full', 'Фулл-бай и дроп',
+          'У тебя хватает, а у команды в среднем нет. Если все закупятся по-разному, раунд почти проигран: дропни оружие напарникам или предложи всем общий форс.', next);
+      }
+      return;
+    }
+
+    if (teamFull){
+      show('force', 'Проси дроп',
+        'Команда может на фулл-бай, тебе не хватает ' + nf.format(FULL - me) + '. Попроси винтовку у напарника. Без дропа бери Спектр и лёгкий щит, чтобы не остаться без оружия.', next);
+      return;
+    }
+
+    if (me < 2000){
+      if (nextFull){
+        show('eco', 'Сейв',
+          'Купи только дешёвое или ничего. Если проиграете, в следующем раунде у тебя будет около ' + nf.format(me + lossIncome) + ', хватит на фулл-бай.', next);
+      } else {
+        show('eco', 'Эко',
+          'Играй с Классиком и дешёвыми способностями, копи кредиты. После проигрыша у тебя будет около ' + nf.format(me + lossIncome) + ', на фулл-бай ещё не хватит, так что цель — набрать на форс или фулл-бай чуть позже.', next);
+      }
+      return;
+    }
+
+    if (nextFull){
+      show('eco', 'Сейв',
+        'Форс сейчас оставит без денег на следующий раунд. Пропусти его: если проиграете, у тебя будет около ' + nf.format(me + lossIncome) + ', хватит на фулл-бай.', next);
+    } else {
+      show('force', 'Форс-бай',
+        'Фулл-бая не получится даже после проигрыша (будет около ' + nf.format(me + lossIncome) + '). Бери Спектр за 1600 и лёгкий щит за 400, и играйте всей командой одинаково.', next);
+    }
+  }
+  ['round','mine','team','thr'].forEach(function(id){ $(id).addEventListener('input', calc); });
+  document.querySelectorAll('input[name=s]').forEach(function(el){ el.addEventListener('change', calc); });
+  calc();
+})();
+</script>
+</body>
+</html>

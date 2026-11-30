@@ -80,6 +80,12 @@ summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:.9rem}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 td,th{padding:6px 10px 6px 0;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--muted);font-weight:600}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+.panel{border-top:2px solid #6FC3F0}
+.tag{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 12px 5px 10px;font-size:.85rem;font-weight:600;color:#BFE6FF;border:1px solid #6FC3F0;background:rgba(111,195,240,.12);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.verdict{position:relative}
+.verdict::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:radial-gradient(circle at 10px 0,#F2FAFF 9px,transparent 10px) 0 0/22px 12px repeat-x,linear-gradient(#F2FAFF,#F2FAFF) 0 0/100% 4px no-repeat}
 footer{margin-top:28px;text-align:center}
 .gh{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink);border:1px solid var(--red);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
 .gh svg{width:22px;height:22px;fill:currentColor}
@@ -88,7 +94,9 @@ footer{margin-top:28px;text-align:center}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <main>
+  <p class="tag">❄ Снегопад 2.0</p>
   <h1>Экономика раунда</h1>
   <p class="sub">Введи кредиты и узнай: фулл-бай, форс или сейв.</p>
 
@@ -249,6 +257,36 @@ footer{margin-top:28px;text-align:center}
   ['round','mine','team','thr'].forEach(function(id){ $(id).addEventListener('input', calc); });
   document.querySelectorAll('input[name=s]').forEach(function(el){ el.addEventListener('change', calc); });
   calc();
+})();
+</script>
+<script>
+(function(){
+  var c=document.getElementById('snow'); if(!c||!c.getContext) return;
+  var x=c.getContext('2d'), w=0, h=0, dpr=Math.min(window.devicePixelRatio||1,2), flakes=[];
+  var still=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function make(any){ var r=Math.random()*2.6+0.8; return {x:Math.random()*w,y:any?Math.random()*h:-8,r:r,v:r*0.35+0.3,d:Math.random()*Math.PI*2,s:Math.random()*0.02+0.005,a:Math.random()*0.5+0.4}; }
+  function size(){
+    w=window.innerWidth; h=window.innerHeight; c.width=w*dpr; c.height=h*dpr; x.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(110,Math.max(40,w*h/14000)));
+    while(flakes.length<n) flakes.push(make(true));
+    flakes.length=n;
+  }
+  function draw(){
+    x.clearRect(0,0,w,h);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      if(!still){
+        f.y+=f.v; f.d+=f.s; f.x+=Math.sin(f.d)*0.5;
+        if(f.y>h+8){ f=flakes[i]=make(false); }
+        if(f.x<-8) f.x=w+8;
+        if(f.x>w+8) f.x=-8;
+      }
+      x.beginPath(); x.arc(f.x,f.y,f.r,0,6.2832); x.fillStyle='rgba(236,246,255,'+f.a+')'; x.fill();
+    }
+    if(!still) requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',function(){ size(); if(still) draw(); });
+  size(); draw();
 })();
 </script>
 </body>

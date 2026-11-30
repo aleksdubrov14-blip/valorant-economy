@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Экономика Valorant</title>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800&family=Rubik+Glitch&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#E8ECEF; --surface:#F7F9FA; --ink:#101820; --muted:#55616B; --line:#B9C3CA;
-  --vbg:#3A4650; --von:#fff;
-  --full-bg:#0B7A63; --full-on:#fff;
-  --force-bg:#9A5B00; --force-on:#fff;
-  --eco-bg:#B5202F; --eco-on:#fff;
-  --pistol-bg:#3B4B8C; --pistol-on:#fff;
-  --all-bg:#6A3FA0; --all-on:#fff;
+  --bg:#0F1923; --surface:#18232F; --ink:#ECE8E1; --muted:#8C98A3; --line:#2C3A48; --red:#FF4655;
+  --vbg:#3A4650; --von:#ECE8E1;
+  --full-bg:#17D1A8; --full-on:#06221C;
+  --force-bg:#F5B83D; --force-on:#2A1B00;
+  --eco-bg:#FF4655; --eco-on:#2B0509;
+  --pistol-bg:#7C8CF0; --pistol-on:#0E1738;
+  --all-bg:#C39BF2; --all-on:#220B3F;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:light;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
+@media not all{
+  :root{
     --bg:#0E141B; --surface:#17202A; --ink:#E6EBEE; --muted:#8E9AA5; --line:#2B3743;
     --full-bg:#2FD1AB; --full-on:#04201A;
     --force-bg:#F0B23A; --force-on:#2A1B00;
@@ -41,10 +41,10 @@
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Exo 2",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+body{margin:0;background:var(--bg) repeating-linear-gradient(135deg,transparent 0 22px,rgba(236,232,225,.03) 22px 23px);color:var(--ink);font-family:"Exo 2",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 main{max-width:520px;margin:0 auto;padding:22px 16px 40px}
-h1{font-size:1.9rem;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+h1{font-size:1.9rem;font-weight:800;margin:0 0 6px;letter-spacing:.02em;text-transform:uppercase;border-left:6px solid var(--red);padding-left:12px}
 .sub{color:var(--muted);margin:0 0 20px}
 .cut{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .panel{background:var(--surface);border:1px solid var(--line);padding:16px;margin-bottom:14px}
@@ -58,7 +58,7 @@ input:focus-visible,.seg input:focus-visible+span{outline:3px solid var(--vbg);o
 .seg label{position:relative;cursor:pointer;color:var(--ink)}
 .seg input{position:absolute;opacity:0;inset:0;margin:0}
 .seg span{display:block;text-align:center;padding:10px 0;border:1px solid var(--line);background:var(--bg);font-weight:600}
-.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:checked+span{background:var(--red);color:var(--bg);border-color:var(--red)}
 .hint{font-size:.8rem;color:var(--muted);margin:0}
 .verdict{background:var(--vbg);color:var(--von);padding:20px 20px 22px;margin-bottom:14px}
 .verdict[data-kind=full]{--vbg:var(--full-bg);--von:var(--full-on)}
@@ -80,6 +80,11 @@ summary{cursor:pointer;font-weight:600;color:var(--muted);font-size:.9rem}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 td,th{padding:6px 10px 6px 0;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--muted);font-weight:600}
+footer{margin-top:28px;text-align:center}
+.gh{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink);border:1px solid var(--red);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.gh svg{width:22px;height:22px;fill:currentColor}
+.gh:hover,.gh:focus-visible{background:var(--red);color:var(--bg)}
+.sig{font-family:"Rubik Glitch","Exo 2",sans-serif;font-size:2.4rem;color:var(--red);margin:18px 0 0;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -141,6 +146,11 @@ th{color:var(--muted);font-weight:600}
     </table></div>
     <p class="foot">Цены могут меняться с патчами, сверяйся с магазином в игре.</p>
   </details>
+
+  <footer>
+    <a class="gh" href="https://github.com/aleksdubrov14-blip" target="_blank" rel="noopener" aria-label="Мой GitHub" title="Мой GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+    <p class="sig">r34p4r</p>
+  </footer>
 </main>
 
 <script>

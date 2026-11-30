@@ -86,6 +86,13 @@ main{position:relative;z-index:1}
 .tag{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 12px 5px 10px;font-size:.85rem;font-weight:600;color:#BFE6FF;border:1px solid #6FC3F0;background:rgba(111,195,240,.12);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
 .verdict{position:relative}
 .verdict::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:radial-gradient(circle at 10px 0,#F2FAFF 9px,transparent 10px) 0 0/22px 12px repeat-x,linear-gradient(#F2FAFF,#F2FAFF) 0 0/100% 4px no-repeat}
+[hidden]{display:none!important}
+select{width:100%;font:inherit;font-size:1rem;font-weight:600;padding:11px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}
+select:focus-visible{outline:3px solid var(--vbg);outline-offset:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 14px}
+.tabs button{font:inherit;font-weight:600;padding:11px 0;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;border-radius:0}
+.tabs button[aria-selected=true]{background:var(--red);color:var(--bg);border-color:var(--red)}
+.tabs button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 footer{margin-top:28px;text-align:center}
 .gh{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink);border:1px solid var(--red);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
 .gh svg{width:22px;height:22px;fill:currentColor}
@@ -97,8 +104,15 @@ footer{margin-top:28px;text-align:center}
 <canvas id="snow" aria-hidden="true"></canvas>
 <main>
   <p class="tag">❄ Снегопад 2.0</p>
-  <h1>Экономика раунда</h1>
-  <p class="sub">Введи кредиты и узнай: фулл-бай, форс или сейв.</p>
+  <h1>Помощник Valorant</h1>
+  <p class="sub">Экономика раунда и калькулятор сенсы.</p>
+
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="eco" aria-selected="true">Экономика</button>
+    <button type="button" role="tab" data-tab="sens" aria-selected="false">Сенса</button>
+  </div>
+
+  <div id="tab-eco">
 
   <section class="panel cut" aria-label="Данные раунда">
     <div class="grid">
@@ -155,6 +169,43 @@ footer{margin-top:28px;text-align:center}
     </table></div>
     <p class="foot">Цены могут меняться с патчами, сверяйся с магазином в игре.</p>
   </details>
+  </div>
+
+  <div id="tab-sens" hidden>
+    <section class="panel cut" aria-label="Данные для перевода сенсы">
+      <div class="grid">
+        <div class="field wide">
+          <label for="sg">Игра, из которой переводишь</label>
+          <select id="sg">
+            <option value="0.022">CS2 / CS:GO</option>
+            <option value="0.022">Apex Legends</option>
+            <option value="0.0066">Overwatch 2</option>
+            <option value="custom">Другая игра (ввести yaw)</option>
+          </select>
+        </div>
+        <div class="field wide" id="yawBox" hidden>
+          <label for="yaw">Yaw игры (градусов на единицу сенсы)</label>
+          <input id="yaw" type="number" inputmode="decimal" step="any" placeholder="например 0.022">
+        </div>
+        <div class="field"><label for="ss">Сенса в той игре</label><input id="ss" type="number" inputmode="decimal" step="any" placeholder="например 1.2"></div>
+        <div class="field"><label for="sd">DPI мыши</label><input id="sd" type="number" inputmode="numeric" step="50" value="800"></div>
+      </div>
+    </section>
+
+    <section class="verdict cut" data-kind="pistol" aria-live="polite">
+      <p class="k">Сенса в Valorant</p>
+      <p class="t" id="svo">—</p>
+      <p class="w" id="svw">Введи сенсу и DPI, и здесь появится результат.</p>
+    </section>
+
+    <section class="panel cut">
+      <div class="next">
+        <div><p class="n" id="edpi">—</p><p class="d">eDPI (сенса × DPI)</p></div>
+        <div><p class="n" id="cm">—</p><p class="d">см мыши на разворот 360°</p></div>
+      </div>
+      <p class="foot">Ориентир: у многих про-игроков eDPI около 200-400. Если игры нет в списке, выбери «Другая игра» и введи её yaw.</p>
+    </section>
+  </div>
 
   <footer>
     <a class="gh" href="https://github.com/aleksdubrov14-blip" target="_blank" rel="noopener" aria-label="Мой GitHub" title="Мой GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
@@ -287,6 +338,43 @@ footer{margin-top:28px;text-align:center}
   }
   window.addEventListener('resize',function(){ size(); if(still) draw(); });
   size(); draw();
+})();
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var tabs = document.querySelectorAll('.tabs button');
+  function pick(name){
+    tabs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'); });
+    $('tab-eco').hidden = name !== 'eco';
+    $('tab-sens').hidden = name !== 'sens';
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ pick(b.dataset.tab); }); });
+  var VAL_YAW = 0.07;
+  function sens(){
+    var g = $('sg').value;
+    $('yawBox').hidden = g !== 'custom';
+    var yaw = g === 'custom' ? parseFloat($('yaw').value) : parseFloat(g);
+    var s = parseFloat($('ss').value), d = parseFloat($('sd').value);
+    if (!(yaw > 0 && s > 0 && d > 0)){
+      $('svo').textContent = '—';
+      $('svw').textContent = 'Введи сенсу и DPI, и здесь появится результат.';
+      $('edpi').textContent = '—';
+      $('cm').textContent = '—';
+      return;
+    }
+    var v = s * yaw / VAL_YAW;
+    $('svo').textContent = v.toFixed(3);
+    $('svw').textContent = 'Поставь это значение в настройках мыши Valorant, и разворот на 360° будет таким же, как в твоей игре.';
+    $('edpi').textContent = Math.round(v * d);
+    $('cm').textContent = (360 / (d * v * VAL_YAW) * 2.54).toFixed(1);
+  }
+  ['sg','yaw','ss','sd'].forEach(function(id){
+    var e = $(id);
+    e.addEventListener('input', sens);
+    e.addEventListener('change', sens);
+  });
+  sens();
 })();
 </script>
 </body>
